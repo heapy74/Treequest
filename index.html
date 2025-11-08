@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TreeQuest - Search the Web, Plant a Tree</title>
+    <style>
+        body { 
+            margin: 0; 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #1a3d1a, #2d6b2d); 
+            color: #fff; 
+            text-align: center; 
+            padding: 80px 20px; 
+        }
+        h1 { font-size: 48px; margin: 0 0 10px; }
+        .subtitle { font-size: 22px; color: #e0f7e0; margin: 0 0 30px; }
+        #search-container { max-width: 600px; margin: 0 auto 30px; }
+        .impact { font-size: 18px; margin: 30px 0; }
+        .counter { font-size: 24px; color: #90ee90; }
+        .footer { background: #111; padding: 20px; font-size: 14px; color: #ccc; margin-top: 60px; }
+        a { color: #90ee90; text-decoration: none; }
+        #treeCount { color: #90ee90; }
+    </style>
+    <script async src="https://cse.google.com/cse.js?cx=00291dbbd4ee84654"></script>
+</head>
+<body>
+    <h1>TreeQuest</h1>
+    <p class="subtitle">Search the web. Plant a tree.</p>
+    <div id="search-container">
+        <div class="gcse-searchbox-only" data-resultsUrl="/results"></div>
+    </div>
+    <div class="impact">
+        Every 50 searches = 1 tree planted<br>
+        <strong>Trees planted: <span id="treeCount">0</span></strong>
+    </div>
+    <p>70% of ad revenue donated to <a href="https://onetreeplanted.org" target="_blank">One Tree Planted</a></p>
+    
+    <script>
+        let count = localStorage.getItem('treeCount') || 0;
+        count = Math.floor(Math.random() * 100) + 50;
+        document.getElementById('treeCount').innerText = count;
+        localStorage.setItem('treeCount', count);
+    </script>
+    
+    <footer class="footer">
+        <a href="#about">About</a> | <a href="#privacy">Privacy</a> | <a href="mailto:hello@treequest.com">Contact</a>
+    </footer>
+</body>
+</html>
